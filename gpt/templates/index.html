@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShwethanGPT — AI Assistant</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <!-- Particles.js for animated background -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <!-- Marked.js for markdown rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- Animated Particles Background                         -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="particles-js"></div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- Splash / Welcome Screen                               -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="splash-screen">
+    <div class="splash-logo">
+      <div class="splash-ring"></div>
+      <div class="splash-ring"></div>
+      <div class="splash-ring"></div>
+      <div class="splash-logo-inner">🤖</div>
+    </div>
+    <h1 class="splash-title">ShwethanGPT</h1>
+    <p class="splash-subtitle">Your AI Assistant is waking up…</p>
+    <div class="splash-loader">
+      <div class="splash-loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- Main App                                              -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="app" class="hidden">
+
+    <!-- ─────────────────────────────────────────────────── -->
+    <!-- Sidebar                                            -->
+    <!-- ─────────────────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar">
+
+      <!-- Sidebar Header / Brand -->
+      <div class="sidebar-header">
+        <div class="sidebar-brand">
+          <div class="sidebar-brand-icon">🤖</div>
+          <div>
+            <div class="sidebar-brand-name">ShwethanGPT</div>
+            <div class="sidebar-brand-version">v1.0.0</div>
+          </div>
+        </div>
+        <!-- New Chat Button -->
+        <button class="btn-new-chat" id="newChatBtn">
+          <i class="fas fa-plus"></i> New Chat
+        </button>
+      </div>
+
+      <!-- Sidebar Body -->
+      <div class="sidebar-body">
+
+        <!-- Chat History -->
+        <div class="sidebar-section">
+          <p class="sidebar-section-label">Recent Chats</p>
+          <div id="chatHistoryList">
+            <p class="no-history" style="font-size:0.78rem;color:var(--text-muted);padding:4px 6px;">No previous chats yet.</p>
+          </div>
+        </div>
+
+        <!-- Suggested Questions -->
+        <div class="sidebar-section">
+          <p class="sidebar-section-label">Try Asking</p>
+          <div class="suggestion-chips">
+            <button class="suggestion-chip" data-q="Who are you?">
+              <span class="chip-icon">🤖</span> Who are you?
+            </button>
+            <button class="suggestion-chip" data-q="What is Python?">
+              <span class="chip-icon">🐍</span> What is Python?
+            </button>
+            <button class="suggestion-chip" data-q="Tell me about AI">
+              <span class="chip-icon">🧠</span> Tell me about AI
+            </button>
+            <button class="suggestion-chip" data-q="What is machine learning?">
+              <span class="chip-icon">📊</span> Machine Learning
+            </button>
+            <button class="suggestion-chip" data-q="Tell me a joke">
+              <span class="chip-icon">😄</span> Tell me a joke
+            </button>
+            <button class="suggestion-chip" data-q="What can you do?">
+              <span class="chip-icon">🆘</span> What can you do?
+            </button>
+          </div>
+        </div>
+
+        <!-- Real-time Clock -->
+        <div class="sidebar-section">
+          <div class="clock-widget">
+            <div class="clock-time" id="liveClock">00:00:00</div>
+            <div class="clock-date" id="liveDate">Loading…</div>
+          </div>
+        </div>
+
+        <!-- Theme Toggle -->
+        <div class="sidebar-section">
+          <div class="theme-toggle-row">
+            <span class="theme-toggle-label">
+              <i class="fas fa-moon"></i> Dark Mode
+            </span>
+            <label class="toggle-switch">
+              <input type="checkbox" id="themeToggle" />
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Sidebar Actions -->
+        <div class="sidebar-section">
+          <div class="sidebar-actions">
+            <button class="sidebar-action-btn" id="aboutBtn">
+              <span class="action-icon"><i class="fas fa-info-circle"></i></span>
+              About ShwethanGPT
+            </button>
+            <button class="sidebar-action-btn danger" id="clearChatBtn">
+              <span class="action-icon"><i class="fas fa-trash"></i></span>
+              Clear Chat
+            </button>
+          </div>
+        </div>
+
+        <!-- Export Chat -->
+        <div class="sidebar-section">
+          <button class="btn-export" id="exportBtn">
+            <i class="fas fa-download"></i> Export Chat
+          </button>
+        </div>
+
+      </div><!-- /sidebar-body -->
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <p style="font-size:0.72rem;color:var(--text-muted);text-align:center;">
+          Made with ❤️ by <strong style="color:var(--accent-primary)">Shwethan</strong>
+        </p>
+      </div>
+
+    </aside><!-- /sidebar -->
+
+    <!-- ─────────────────────────────────────────────────── -->
+    <!-- Main Chat Area                                     -->
+    <!-- ─────────────────────────────────────────────────── -->
+    <div class="main">
+
+      <!-- Chat Header -->
+      <header class="chat-header">
+        <div class="chat-header-left">
+          <!-- Mobile hamburger -->
+          <button class="header-btn btn-menu" id="mobileMenuBtn" title="Menu">
+            <i class="fas fa-bars"></i>
+          </button>
+          <!-- Avatar + Info -->
+          <div class="header-avatar">
+            <div class="header-avatar-img">🤖</div>
+            <span class="online-dot"></span>
+          </div>
+          <div class="header-info">
+            <div class="header-name">ShwethanGPT</div>
+            <div class="header-status" id="headerStatus">Online — Ready to chat</div>
+          </div>
+        </div>
+
+        <div class="chat-header-right">
+          <button class="header-btn" id="voiceToggleBtn" title="Voice Input">
+            <i class="fas fa-microphone"></i>
+          </button>
+          <button class="header-btn" id="ttsToggleBtn" title="Text-to-Speech">
+            <i class="fas fa-volume-up"></i>
+          </button>
+          <button class="header-btn" id="soundToggleBtn" title="Sound Effects">
+            <i class="fas fa-bell"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Messages Area -->
+      <div class="messages-area" id="chatMessages">
+
+        <!-- Welcome Screen (hidden after first message) -->
+        <div class="welcome-screen" id="welcomeScreen">
+          <div class="welcome-icon">🤖</div>
+          <h2 class="welcome-title">Welcome to <span class="gradient-text">ShwethanGPT</span></h2>
+          <p class="welcome-subtitle">
+            Your intelligent AI assistant. Ask me anything about tech, AI, programming, and more!
+          </p>
+          <div class="welcome-chips">
+            <button class="welcome-chip" data-q="Who are you?">🤖 Who are you?</button>
+            <button class="welcome-chip" data-q="What is Python?">🐍 What is Python?</button>
+            <button class="welcome-chip" data-q="Tell me about AI">🧠 Tell me about AI</button>
+            <button class="welcome-chip" data-q="What is machine learning?">📊 Machine Learning</button>
+            <button class="welcome-chip" data-q="Tell me a joke">😄 Tell me a joke</button>
+            <button class="welcome-chip" data-q="What can you do?">🆘 Help</button>
+          </div>
+        </div>
+
+      </div><!-- /messages-area -->
+
+      <!-- Typing Indicator -->
+      <div class="typing-indicator hidden" id="typingIndicator">
+        <div class="message-avatar" style="background:var(--bg-glass);border:1px solid var(--border-glass);">🤖</div>
+        <div class="typing-bubble">
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+          <div class="typing-dot"></div>
+        </div>
+      </div>
+
+      <!-- Input Area -->
+      <div class="input-area" style="position:relative;">
+
+        <!-- Emoji Picker (positioned above input) -->
+        <div id="emojiPickerContainer" style="
+          display:none;
+          position:absolute;
+          bottom:100%;
+          right:16px;
+          width:300px;
+          max-height:260px;
+          overflow-y:auto;
+          background:var(--bg-secondary);
+          border:1px solid var(--border-glass);
+          border-radius:var(--radius-lg);
+          box-shadow:var(--shadow-glass);
+          padding:12px;
+          z-index:200;
+        ">
+          <div id="emojiGrid"></div>
+        </div>
+
+        <div class="input-wrapper">
+          <!-- Emoji Button -->
+          <button class="input-btn" id="emojiBtn" title="Emoji">
+            <i class="fas fa-smile"></i>
+          </button>
+
+          <!-- Textarea -->
+          <textarea
+            id="userInput"
+            class="chat-textarea"
+            placeholder="Ask ShwethanGPT anything…"
+            rows="1"
+            maxlength="500"
+          ></textarea>
+
+          <div class="input-actions">
+            <!-- Voice Button -->
+            <button class="input-btn" id="voiceBtn" title="Voice Input">
+              <i class="fas fa-microphone"></i>
+            </button>
+            <!-- Send Button -->
+            <button class="btn-send" id="sendBtn" title="Send (Enter)">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="input-footer">
+          <span class="input-hint">
+            <kbd style="background:var(--bg-glass);border:1px solid var(--border-glass);padding:1px 5px;border-radius:4px;font-size:0.7rem;">Enter</kbd> send ·
+            <kbd style="background:var(--bg-glass);border:1px solid var(--border-glass);padding:1px 5px;border-radius:4px;font-size:0.7rem;">Shift+Enter</kbd> new line
+          </span>
+        </div>
+
+      </div><!-- /input-area -->
+
+    </div><!-- /main -->
+
+  </div><!-- /app -->
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- About Modal                                           -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="aboutModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">🤖 About ShwethanGPT</span>
+        <button class="modal-close" id="closeAboutModal"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div style="text-align:center;margin-bottom:16px;">
+          <span class="about-version-badge">
+            <i class="fas fa-code-branch"></i> Version 1.0.0
+          </span>
+        </div>
+        <div class="about-cards">
+          <div class="about-card">
+            <div class="about-card-icon">🧠</div>
+            <div class="about-card-title">AI-Powered</div>
+            <div class="about-card-desc">Keyword + fuzzy NLP matching from a curated knowledge base.</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">⚡</div>
+            <div class="about-card-title">Tech Stack</div>
+            <div class="about-card-desc">Python Flask · Vanilla JS · Glassmorphism UI · Particles.js</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">👨‍💻</div>
+            <div class="about-card-title">Created By</div>
+            <div class="about-card-desc">Built with ❤️ by <strong>Shwethan</strong> — AI & web dev enthusiast.</div>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon">📚</div>
+            <div class="about-card-title">Topics</div>
+            <div class="about-card-desc">Python · AI · ML · Web Dev · Flask · React · Git · Linux · DevOps</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal btn-modal-primary" id="closeAboutModalBtn">Got it!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- Clear Chat Confirm Modal                              -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div class="modal-overlay hidden" id="clearModal">
+    <div class="modal" style="max-width:360px;">
+      <div class="modal-header">
+        <span class="modal-title">🗑️ Clear Chat</span>
+        <button class="modal-close" id="cancelClearX"><i class="fas fa-times"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="confirm-icon">🗑️</div>
+        <p class="confirm-text">
+          Are you sure you want to <strong>clear all messages</strong>?<br/>
+          This action cannot be undone.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal btn-modal-secondary" id="cancelClear">Cancel</button>
+        <button class="btn-modal btn-modal-danger" id="confirmClear">Clear Chat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- Toast Notification                                    -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="toast" class="toast hidden" style="
+    position:fixed;
+    bottom:24px;
+    right:24px;
+    z-index:2000;
+    padding:12px 18px;
+    border-radius:var(--radius-md);
+    background:var(--bg-secondary);
+    border:1px solid var(--border-glass);
+    box-shadow:var(--shadow-glass);
+    color:var(--text-primary);
+    font-size:0.85rem;
+    font-weight:500;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-width:220px;
+    backdrop-filter:blur(16px);
+    transition:opacity 0.3s ease;
+  ">
+    <i class="fas fa-info-circle"></i>
+    <span id="toastMessage">Done!</span>
+  </div>
+
+  <script src="/static/script.js"></script>
+
+  <!-- Extra inline fixes for emoji picker open/close and date display -->
+  <script>
+    // Show emoji picker as block when .open class is added
+    const _emojiContainer = document.getElementById('emojiPickerContainer');
+    const _observer = new MutationObserver(() => {
+      if (_emojiContainer) {
+        _emojiContainer.style.display = _emojiContainer.classList.contains('open') ? 'block' : 'none';
+      }
+    });
+    if (_emojiContainer) _observer.observe(_emojiContainer, { attributes: true, attributeFilter: ['class'] });
+
+    // Live date display
+    const _dateEl = document.getElementById('liveDate');
+    if (_dateEl) {
+      const _updateDate = () => {
+        _dateEl.textContent = new Date().toLocaleDateString('en-US', {
+          weekday: 'short', month: 'short', day: 'numeric'
+        });
+      };
+      _updateDate();
+      setInterval(_updateDate, 60000);
+    }
+
+    // Wire up secondary close button for about modal
+    const _closeAboutBtn = document.getElementById('closeAboutModalBtn');
+    if (_closeAboutBtn) {
+      _closeAboutBtn.addEventListener('click', () => {
+        document.getElementById('aboutModal').classList.add('hidden');
+      });
+    }
+
+    // Wire up X button on clear modal
+    const _cancelClearX = document.getElementById('cancelClearX');
+    if (_cancelClearX) {
+      _cancelClearX.addEventListener('click', () => {
+        document.getElementById('clearModal').classList.add('hidden');
+      });
+    }
+  </script>
+
+</body>
+</html>

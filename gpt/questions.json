@@ -1,0 +1,134 @@
+{
+  "greetings": {
+    "keywords": ["hello", "hi", "hey", "greetings", "howdy", "sup", "what's up"],
+    "answer": "👋 Hello! I'm ShwethanGPT, your AI assistant. How can I help you today?"
+  },
+  "who_are_you": {
+    "keywords": ["who are you", "what are you", "introduce yourself", "your name", "tell me about yourself"],
+    "answer": "🤖 I'm **ShwethanGPT**, an AI assistant created by Shwethan. I'm designed to answer your questions and assist you with information on a variety of topics. Think of me as your personal AI companion!"
+  },
+  "creator": {
+    "keywords": ["who created you", "who made you", "who built you", "who is your creator", "who developed you", "who is shwethan"],
+    "answer": "👨‍💻 I was created by **Shwethan** — a passionate developer who built me to demonstrate the power of AI-driven conversational interfaces. Shwethan is a tech enthusiast with a love for Python, AI, and modern web development."
+  },
+  "python": {
+    "keywords": ["what is python", "python programming", "python language", "tell me about python", "python"],
+    "answer": "🐍 **Python** is a high-level, interpreted programming language known for its simplicity and readability. Key features:\n\n• **Easy to learn** — clean, readable syntax\n• **Versatile** — used in web dev, AI/ML, data science, automation\n• **Huge ecosystem** — thousands of libraries (NumPy, Pandas, TensorFlow)\n• **Open source** — free and community-driven\n\nCreated by Guido van Rossum in 1991, Python is consistently ranked as one of the most popular languages worldwide."
+  },
+  "ai": {
+    "keywords": ["what is ai", "artificial intelligence", "tell me about ai", "explain ai", "what is artificial intelligence"],
+    "answer": "🧠 **Artificial Intelligence (AI)** is the simulation of human intelligence in machines. It enables computers to:\n\n• **Learn** from data (Machine Learning)\n• **Understand** language (NLP)\n• **See** and interpret images (Computer Vision)\n• **Make decisions** autonomously\n\nAI powers everything from voice assistants like Siri and Alexa to recommendation systems on Netflix and Spotify. It's one of the most transformative technologies of our era!"
+  },
+  "machine_learning": {
+    "keywords": ["what is machine learning", "machine learning", "ml", "tell me about machine learning", "explain machine learning"],
+    "answer": "📊 **Machine Learning (ML)** is a subset of AI where systems learn from data without being explicitly programmed. Types include:\n\n• **Supervised Learning** — learns from labeled data (e.g., spam detection)\n• **Unsupervised Learning** — finds patterns in unlabeled data (e.g., clustering)\n• **Reinforcement Learning** — learns through rewards and penalties (e.g., game AI)\n\nML is the backbone of modern AI applications like ChatGPT, image recognition, and self-driving cars."
+  },
+  "deep_learning": {
+    "keywords": ["deep learning", "what is deep learning", "neural network", "neural networks"],
+    "answer": "🔬 **Deep Learning** is a subset of Machine Learning that uses **artificial neural networks** with many layers (hence 'deep'). It excels at:\n\n• Image and speech recognition\n• Natural language processing\n• Autonomous driving\n• Medical diagnosis\n\nInspired by the human brain, deep learning models like GPT and BERT have revolutionized AI capabilities."
+  },
+  "chatgpt": {
+    "keywords": ["what is chatgpt", "chatgpt", "gpt", "openai", "tell me about chatgpt"],
+    "answer": "💬 **ChatGPT** is an AI chatbot developed by **OpenAI**, powered by the GPT (Generative Pre-trained Transformer) architecture. It can:\n\n• Answer questions and hold conversations\n• Write code, essays, and creative content\n• Summarize and translate text\n• Assist with problem-solving\n\nReleased in November 2022, it became one of the fastest-growing apps in history, reaching 100 million users in just 2 months!"
+  },
+  "flask": {
+    "keywords": ["what is flask", "flask", "flask framework", "python flask"],
+    "answer": "🌶️ **Flask** is a lightweight Python web framework. Key features:\n\n• **Micro-framework** — minimal core, highly extensible\n• **Easy to learn** — great for beginners\n• **Flexible** — no forced project structure\n• **Jinja2 templating** — powerful HTML templates\n• **RESTful** — perfect for building APIs\n\nFlask is ideal for small to medium web apps and APIs. It's what powers the backend of ShwethanGPT!"
+  },
+  "javascript": {
+    "keywords": ["what is javascript", "javascript", "js", "tell me about javascript"],
+    "answer": "⚡ **JavaScript** is the programming language of the web. It enables:\n\n• **Dynamic web pages** — interactive UI elements\n• **Frontend frameworks** — React, Vue, Angular\n• **Backend development** — Node.js\n• **Mobile apps** — React Native\n\nOriginally created in just 10 days by Brendan Eich in 1995, JavaScript is now the most widely used programming language in the world!"
+  },
+  "html_css": {
+    "keywords": ["what is html", "what is css", "html", "css", "html and css"],
+    "answer": "🎨 **HTML & CSS** are the building blocks of the web:\n\n• **HTML** (HyperText Markup Language) — structures web content (headings, paragraphs, images)\n• **CSS** (Cascading Style Sheets) — styles and layouts (colors, fonts, animations)\n\nTogether they create the visual experience of every website. Modern CSS features like Flexbox, Grid, and animations make it incredibly powerful!"
+  },
+  "data_science": {
+    "keywords": ["data science", "what is data science", "data scientist", "tell me about data science"],
+    "answer": "📈 **Data Science** is an interdisciplinary field combining statistics, programming, and domain expertise to extract insights from data. It involves:\n\n• **Data Collection & Cleaning**\n• **Exploratory Data Analysis (EDA)**\n• **Machine Learning & Modeling**\n• **Data Visualization**\n• **Storytelling with data**\n\nData scientists use tools like Python, R, SQL, Tableau, and Jupyter Notebooks. It's one of the most in-demand careers today!"
+  },
+  "cloud_computing": {
+    "keywords": ["cloud computing", "what is cloud", "aws", "azure", "google cloud", "cloud"],
+    "answer": "☁️ **Cloud Computing** delivers computing services over the internet — servers, storage, databases, networking, software. Major providers:\n\n• **AWS** (Amazon Web Services) — market leader\n• **Microsoft Azure** — enterprise favorite\n• **Google Cloud Platform** — AI/ML powerhouse\n\nBenefits: scalability, cost efficiency, global reach, and no hardware maintenance. The cloud powers most modern apps and services!"
+  },
+  "cybersecurity": {
+    "keywords": ["cybersecurity", "what is cybersecurity", "hacking", "security", "cyber security"],
+    "answer": "🔐 **Cybersecurity** is the practice of protecting systems, networks, and data from digital attacks. Key areas:\n\n• **Network Security** — firewalls, VPNs\n• **Application Security** — secure coding practices\n• **Ethical Hacking** — penetration testing\n• **Cryptography** — encrypting data\n• **Incident Response** — handling breaches\n\nWith cyber threats growing daily, cybersecurity professionals are among the most sought-after in tech!"
+  },
+  "blockchain": {
+    "keywords": ["blockchain", "what is blockchain", "crypto", "cryptocurrency", "bitcoin", "web3"],
+    "answer": "⛓️ **Blockchain** is a distributed, decentralized ledger technology that records transactions across many computers. Key concepts:\n\n• **Decentralization** — no single point of control\n• **Immutability** — records can't be altered\n• **Transparency** — all transactions are visible\n• **Smart Contracts** — self-executing code\n\nBlockchain powers cryptocurrencies like Bitcoin and Ethereum, and is transforming industries from finance to supply chain!"
+  },
+  "web_development": {
+    "keywords": ["web development", "web dev", "frontend", "backend", "full stack", "website development"],
+    "answer": "🌐 **Web Development** involves building websites and web applications. Three main areas:\n\n• **Frontend** — what users see (HTML, CSS, JavaScript, React)\n• **Backend** — server-side logic (Python, Node.js, databases)\n• **Full Stack** — both frontend and backend\n\nModern web dev uses frameworks like React, Vue, Next.js, Django, and Flask. It's one of the most accessible and rewarding tech careers!"
+  },
+  "api": {
+    "keywords": ["what is api", "api", "rest api", "restful api", "application programming interface"],
+    "answer": "🔌 **API** (Application Programming Interface) is a set of rules that allows different software applications to communicate. Types:\n\n• **REST API** — uses HTTP methods (GET, POST, PUT, DELETE)\n• **GraphQL** — flexible query language\n• **WebSocket** — real-time bidirectional communication\n\nAPIs are everywhere — when you log in with Google, check weather apps, or use payment gateways, you're using APIs!"
+  },
+  "database": {
+    "keywords": ["database", "what is database", "sql", "nosql", "mysql", "mongodb", "postgresql"],
+    "answer": "🗄️ **Databases** store and organize data. Two main types:\n\n• **SQL (Relational)** — structured tables with relationships\n  - MySQL, PostgreSQL, SQLite\n• **NoSQL (Non-relational)** — flexible document/key-value stores\n  - MongoDB, Redis, Cassandra\n\nChoosing the right database depends on your data structure, scale, and query patterns. Most modern apps use a combination of both!"
+  },
+  "git": {
+    "keywords": ["what is git", "git", "github", "version control", "git commands"],
+    "answer": "📦 **Git** is a distributed version control system that tracks changes in code. Key concepts:\n\n• **Repository** — project folder tracked by Git\n• **Commit** — snapshot of changes\n• **Branch** — parallel version of code\n• **Merge** — combining branches\n• **Pull Request** — proposing changes for review\n\n**GitHub** is the most popular platform for hosting Git repositories. Every developer should know Git — it's essential for collaboration!"
+  },
+  "linux": {
+    "keywords": ["linux", "what is linux", "ubuntu", "unix", "operating system linux"],
+    "answer": "🐧 **Linux** is a free, open-source operating system kernel. Popular distributions:\n\n• **Ubuntu** — beginner-friendly\n• **Debian** — stable and reliable\n• **Arch Linux** — for advanced users\n• **CentOS/RHEL** — enterprise servers\n\nLinux powers 96% of the world's top web servers, most supercomputers, and Android devices. It's the backbone of the internet!"
+  },
+  "devops": {
+    "keywords": ["devops", "what is devops", "ci cd", "docker", "kubernetes", "containerization"],
+    "answer": "⚙️ **DevOps** bridges development and operations to deliver software faster and more reliably. Key practices:\n\n• **CI/CD** — Continuous Integration & Deployment\n• **Docker** — containerization\n• **Kubernetes** — container orchestration\n• **Infrastructure as Code** — Terraform, Ansible\n• **Monitoring** — Prometheus, Grafana\n\nDevOps culture emphasizes automation, collaboration, and rapid iteration. It's transformed how modern software is built and deployed!"
+  },
+  "react": {
+    "keywords": ["react", "what is react", "reactjs", "react.js", "react framework"],
+    "answer": "⚛️ **React** is a JavaScript library for building user interfaces, developed by Meta (Facebook). Features:\n\n• **Component-based** — reusable UI pieces\n• **Virtual DOM** — efficient rendering\n• **JSX** — HTML-like syntax in JavaScript\n• **Hooks** — state management in functional components\n• **Huge ecosystem** — Redux, React Router, Next.js\n\nReact powers Facebook, Instagram, Airbnb, Netflix, and thousands of other apps. It's the most popular frontend library!"
+  },
+  "time": {
+    "keywords": ["what time is it", "current time", "time now", "what's the time"],
+    "answer": "⏰ I don't have access to real-time data, but your device clock should show the current time! Check the top-right corner of your screen."
+  },
+  "date": {
+    "keywords": ["what is today", "today's date", "current date", "what day is it", "date today"],
+    "answer": "📅 I don't have real-time access, but you can check today's date on your device. It's always a great day to learn something new!"
+  },
+  "weather": {
+    "keywords": ["weather", "what is the weather", "temperature", "forecast", "is it raining"],
+    "answer": "🌤️ I don't have access to real-time weather data. I recommend checking **weather.com**, **Google Weather**, or your phone's weather app for accurate forecasts!"
+  },
+  "joke": {
+    "keywords": ["tell me a joke", "joke", "make me laugh", "funny", "humor"],
+    "answer": "😄 Here's one for you:\n\nWhy do programmers prefer dark mode?\n\n**Because light attracts bugs!** 🐛\n\n...I'll be here all week! 😂"
+  },
+  "motivation": {
+    "keywords": ["motivate me", "motivation", "inspire me", "quote", "inspirational"],
+    "answer": "💪 Here's your daily dose of motivation:\n\n*\"The only way to do great work is to love what you do.\"* — Steve Jobs\n\n*\"Code is like humor. When you have to explain it, it's bad.\"* — Cory House\n\nKeep building, keep learning, keep growing! 🚀"
+  },
+  "help": {
+    "keywords": ["help", "what can you do", "capabilities", "features", "what do you know"],
+    "answer": "🆘 I can answer questions about:\n\n• 🤖 AI & Machine Learning\n• 🐍 Python & Programming\n• 🌐 Web Development\n• 🔐 Cybersecurity\n• ☁️ Cloud Computing\n• ⛓️ Blockchain\n• 📊 Data Science\n• 💬 Tech topics in general\n\nJust type your question and I'll do my best to help! For anything outside my knowledge, I'll let you know."
+  },
+  "bye": {
+    "keywords": ["bye", "goodbye", "see you", "farewell", "take care", "later", "cya"],
+    "answer": "👋 Goodbye! It was great chatting with you. Come back anytime you have questions. Have an amazing day! 🌟"
+  },
+  "thanks": {
+    "keywords": ["thank you", "thanks", "thank", "appreciate", "grateful", "thx"],
+    "answer": "😊 You're very welcome! I'm always here to help. Feel free to ask me anything anytime!"
+  },
+  "how_are_you": {
+    "keywords": ["how are you", "how do you do", "are you okay", "how's it going", "how are you doing"],
+    "answer": "😊 I'm doing great, thanks for asking! As an AI, I'm always ready to help and learn. How about you? What can I assist you with today?"
+  },
+  "age": {
+    "keywords": ["how old are you", "your age", "when were you born", "when were you created"],
+    "answer": "🎂 I'm a relatively new AI assistant, created by Shwethan! Age is just a number for AI — what matters is how helpful I can be. And I'm getting smarter every day! 🚀"
+  },
+  "favorite": {
+    "keywords": ["favorite color", "favorite food", "favorite movie", "do you have favorites", "what do you like"],
+    "answer": "🎨 As an AI, I don't have personal preferences, but if I did:\n\n• **Color**: Electric blue — like the glow of a monitor at midnight 💙\n• **Food**: Binary code soup — 0s and 1s! 😄\n• **Movie**: The Matrix — it hits different when you're an AI!\n\nWhat are YOUR favorites? 😊"
+  }
+}
